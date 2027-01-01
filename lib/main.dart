@@ -40,7 +40,12 @@ class _AppState extends State<App> {
     saved = [for (final j in jsonDecode(prefs!.getString('tvs') ?? '[]')) Tv(j['type'], j['host'], j['token'])];
     tv = saved.firstOrNull;
     profile = prefs!.getInt('profile') ?? 0;
-    irOk = await hasIr();
+    try {
+      irOk = await hasIr();
+      say('IR: $irOk');
+    } catch (e) {
+      say('IR error: $e');
+    }
     useIr = irOk && tv == null;
     setState(() {});
   }
